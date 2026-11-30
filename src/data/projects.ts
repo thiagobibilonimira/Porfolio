@@ -13,6 +13,7 @@
  * Los campos vacíos ('' o []) no se muestran en la web pública.
  */
 import manifest from './images.json'
+import { asset } from '../lib/asset'
 
 export type ProjectImage = {
   name: string
@@ -156,7 +157,16 @@ export const projects: Project[] = [
   },
 ]
 
-const data = manifest as Record<string, { images: ProjectImage[]; screens: ProjectImage[] }>
+type Manifest = Record<string, { images: ProjectImage[]; screens: ProjectImage[] }>
+
+// Las rutas del manifiesto son absolutas (/projects/…); se les antepone la base del sitio.
+const withBase = (img: ProjectImage): ProjectImage => ({
+  ...img,
+  srcset: img.srcset.map((s) => ({ ...s, src: asset(s.src) })),
+})
+const data: Manifest = Object.fromEntries(
+  Object.entries(manifest as Manifest).map(([slug, v]) => [slug, { images: v.images.map(withBase), screens: v.screens.map(withBase) }]),
+)
 
 /**
  * cover   → tarjeta del inicio (`cover.*`)

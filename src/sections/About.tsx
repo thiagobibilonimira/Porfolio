@@ -1,4 +1,5 @@
 import { site } from '../data/site'
+import { asset } from '../lib/asset'
 import { Reveal, SectionLabel } from '../components/Reveal'
 import { ProjectMedia } from '../components/ProjectMedia'
 
@@ -19,7 +20,7 @@ function highlight(text: string, words: string[]) {
 export function About() {
   const [lead, ...rest] = site.about
   const portrait = site.portrait
-    ? { name: 'retrato', ...site.portrait, srcset: [{ src: site.portrait.src, width: site.portrait.width }] }
+    ? { name: 'retrato', ...site.portrait, srcset: [{ src: asset(site.portrait.src), width: site.portrait.width }] }
     : null
 
   return (
