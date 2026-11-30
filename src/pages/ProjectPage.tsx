@@ -141,23 +141,20 @@ function ScreenItem({ s, i, alt }: { s: ProjectImage; i: number; alt: string }) 
   )
 }
 
-/** Imagen principal de la cabecera (se puede ampliar en mobile). */
+/** Imagen principal de la cabecera. */
 function HeroImage({ img, alt }: { img: ProjectImage; alt: string }) {
-  const zoom = useZoomable(img, alt)
+  // la grilla de pantallas de la cabecera es decorativa: no se amplía
   return (
-    <div {...zoom} className="relative">
-      <img
-        src={img.srcset.at(-1)!.src}
-        srcSet={srcSet(img)}
-        sizes="100vw"
-        width={img.width}
-        height={img.height}
-        alt={alt}
-        fetchPriority="high"
-        className="block h-auto w-full md:rounded-t-[20px]"
-      />
-      <ZoomHint />
-    </div>
+    <img
+      src={img.srcset.at(-1)!.src}
+      srcSet={srcSet(img)}
+      sizes="100vw"
+      width={img.width}
+      height={img.height}
+      alt={alt}
+      fetchPriority="high"
+      className="block h-auto w-full md:rounded-t-[20px]"
+    />
   )
 }
 
