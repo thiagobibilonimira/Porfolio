@@ -1,0 +1,1255 @@
+{
+  "el-inicio-del-fin": {
+    "images": [
+      {
+        "name": "01-apaisado",
+        "width": 2400,
+        "height": 1500,
+        "srcset": [
+          {
+            "src": "/projects/el-inicio-del-fin/01-apaisado-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/el-inicio-del-fin/01-apaisado-1800.webp",
+            "width": 1800
+          }
+        ]
+      },
+      {
+        "name": "02-banner",
+        "width": 1600,
+        "height": 2000,
+        "srcset": [
+          {
+            "src": "/projects/el-inicio-del-fin/02-banner-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/el-inicio-del-fin/02-banner-1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      {
+        "name": "03-cuadrado",
+        "width": 1600,
+        "height": 2000,
+        "srcset": [
+          {
+            "src": "/projects/el-inicio-del-fin/03-cuadrado-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/el-inicio-del-fin/03-cuadrado-1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      {
+        "name": "cover",
+        "width": 2304,
+        "height": 1536,
+        "srcset": [
+          {
+            "src": "/projects/el-inicio-del-fin/cover-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/el-inicio-del-fin/cover-1800.webp",
+            "width": 1800
+          }
+        ]
+      },
+      {
+        "name": "hero",
+        "width": 2304,
+        "height": 1536,
+        "srcset": [
+          {
+            "src": "/projects/el-inicio-del-fin/hero-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/el-inicio-del-fin/hero-1800.webp",
+            "width": 1800
+          }
+        ]
+      }
+    ],
+    "screens": []
+  },
+  "goaltime": {
+    "images": [
+      {
+        "name": "01-reserva",
+        "width": 2400,
+        "height": 1500,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/01-reserva-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/goaltime/01-reserva-1800.webp",
+            "width": 1800
+          }
+        ]
+      },
+      {
+        "name": "02-cancha",
+        "width": 1600,
+        "height": 2000,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/02-cancha-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/goaltime/02-cancha-1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      {
+        "name": "03-resultados",
+        "width": 1600,
+        "height": 2000,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/03-resultados-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/goaltime/03-resultados-1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      {
+        "name": "04-flujo",
+        "width": 2400,
+        "height": 1500,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/04-flujo-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/goaltime/04-flujo-1800.webp",
+            "width": 1800
+          }
+        ]
+      },
+      {
+        "name": "05-chat",
+        "width": 1600,
+        "height": 2000,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/05-chat-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/goaltime/05-chat-1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      {
+        "name": "06-ubicacion",
+        "width": 1600,
+        "height": 2000,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/06-ubicacion-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/goaltime/06-ubicacion-1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      {
+        "name": "07-onboarding",
+        "width": 2400,
+        "height": 1500,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/07-onboarding-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/goaltime/07-onboarding-1800.webp",
+            "width": 1800
+          }
+        ]
+      },
+      {
+        "name": "cover",
+        "width": 1800,
+        "height": 1500,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/cover-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/goaltime/cover-1800.webp",
+            "width": 1800
+          }
+        ]
+      },
+      {
+        "name": "hero",
+        "width": 2400,
+        "height": 1350,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/hero-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/goaltime/hero-1800.webp",
+            "width": 1800
+          }
+        ]
+      }
+    ],
+    "screens": [
+      {
+        "name": "apertura",
+        "width": 750,
+        "height": 1624,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/screens/apertura-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/goaltime/screens/apertura-750.webp",
+            "width": 750
+          }
+        ]
+      },
+      {
+        "name": "cancha",
+        "width": 750,
+        "height": 2550,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/screens/cancha-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/goaltime/screens/cancha-750.webp",
+            "width": 750
+          }
+        ]
+      },
+      {
+        "name": "chat",
+        "width": 750,
+        "height": 1960,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/screens/chat-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/goaltime/screens/chat-750.webp",
+            "width": 750
+          }
+        ]
+      },
+      {
+        "name": "chats",
+        "width": 750,
+        "height": 1624,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/screens/chats-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/goaltime/screens/chats-750.webp",
+            "width": 750
+          }
+        ]
+      },
+      {
+        "name": "filtros",
+        "width": 750,
+        "height": 1624,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/screens/filtros-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/goaltime/screens/filtros-750.webp",
+            "width": 750
+          }
+        ]
+      },
+      {
+        "name": "home",
+        "width": 750,
+        "height": 1624,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/screens/home-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/goaltime/screens/home-750.webp",
+            "width": 750
+          }
+        ]
+      },
+      {
+        "name": "mis-reservas",
+        "width": 750,
+        "height": 1624,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/screens/mis-reservas-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/goaltime/screens/mis-reservas-750.webp",
+            "width": 750
+          }
+        ]
+      },
+      {
+        "name": "onboarding-1",
+        "width": 750,
+        "height": 1624,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/screens/onboarding-1-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/goaltime/screens/onboarding-1-750.webp",
+            "width": 750
+          }
+        ]
+      },
+      {
+        "name": "onboarding-2",
+        "width": 750,
+        "height": 1624,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/screens/onboarding-2-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/goaltime/screens/onboarding-2-750.webp",
+            "width": 750
+          }
+        ]
+      },
+      {
+        "name": "pago",
+        "width": 750,
+        "height": 1624,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/screens/pago-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/goaltime/screens/pago-750.webp",
+            "width": 750
+          }
+        ]
+      },
+      {
+        "name": "partido",
+        "width": 750,
+        "height": 1624,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/screens/partido-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/goaltime/screens/partido-750.webp",
+            "width": 750
+          }
+        ]
+      },
+      {
+        "name": "perfil",
+        "width": 750,
+        "height": 1624,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/screens/perfil-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/goaltime/screens/perfil-750.webp",
+            "width": 750
+          }
+        ]
+      },
+      {
+        "name": "reserva",
+        "width": 750,
+        "height": 1624,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/screens/reserva-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/goaltime/screens/reserva-750.webp",
+            "width": 750
+          }
+        ]
+      },
+      {
+        "name": "resultados",
+        "width": 750,
+        "height": 2268,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/screens/resultados-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/goaltime/screens/resultados-750.webp",
+            "width": 750
+          }
+        ]
+      },
+      {
+        "name": "ubicacion",
+        "width": 750,
+        "height": 1624,
+        "srcset": [
+          {
+            "src": "/projects/goaltime/screens/ubicacion-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/goaltime/screens/ubicacion-750.webp",
+            "width": 750
+          }
+        ]
+      }
+    ]
+  },
+  "piki": {
+    "images": [
+      {
+        "name": "01-recuperacion",
+        "width": 2400,
+        "height": 1500,
+        "srcset": [
+          {
+            "src": "/projects/piki/01-recuperacion-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/piki/01-recuperacion-1800.webp",
+            "width": 1800
+          }
+        ]
+      },
+      {
+        "name": "02-estiramiento",
+        "width": 1600,
+        "height": 2000,
+        "srcset": [
+          {
+            "src": "/projects/piki/02-estiramiento-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/piki/02-estiramiento-1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      {
+        "name": "03-mi-estado",
+        "width": 1600,
+        "height": 2000,
+        "srcset": [
+          {
+            "src": "/projects/piki/03-mi-estado-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/piki/03-mi-estado-1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      {
+        "name": "04-introduccion",
+        "width": 2400,
+        "height": 1500,
+        "srcset": [
+          {
+            "src": "/projects/piki/04-introduccion-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/piki/04-introduccion-1800.webp",
+            "width": 1800
+          }
+        ]
+      },
+      {
+        "name": "05-relajacion",
+        "width": 1600,
+        "height": 2000,
+        "srcset": [
+          {
+            "src": "/projects/piki/05-relajacion-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/piki/05-relajacion-1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      {
+        "name": "06-informe",
+        "width": 1600,
+        "height": 2000,
+        "srcset": [
+          {
+            "src": "/projects/piki/06-informe-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/piki/06-informe-1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      {
+        "name": "07-seguimiento",
+        "width": 2400,
+        "height": 1500,
+        "srcset": [
+          {
+            "src": "/projects/piki/07-seguimiento-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/piki/07-seguimiento-1800.webp",
+            "width": 1800
+          }
+        ]
+      },
+      {
+        "name": "cover",
+        "width": 1800,
+        "height": 1500,
+        "srcset": [
+          {
+            "src": "/projects/piki/cover-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/piki/cover-1800.webp",
+            "width": 1800
+          }
+        ]
+      },
+      {
+        "name": "hero",
+        "width": 2400,
+        "height": 1350,
+        "srcset": [
+          {
+            "src": "/projects/piki/hero-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/piki/hero-1800.webp",
+            "width": 1800
+          }
+        ]
+      }
+    ],
+    "screens": [
+      {
+        "name": "actividad",
+        "width": 804,
+        "height": 1748,
+        "srcset": [
+          {
+            "src": "/projects/piki/screens/actividad-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/piki/screens/actividad-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "estiramiento",
+        "width": 804,
+        "height": 1748,
+        "srcset": [
+          {
+            "src": "/projects/piki/screens/estiramiento-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/piki/screens/estiramiento-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "home",
+        "width": 804,
+        "height": 2158,
+        "srcset": [
+          {
+            "src": "/projects/piki/screens/home-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/piki/screens/home-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "informe",
+        "width": 804,
+        "height": 1748,
+        "srcset": [
+          {
+            "src": "/projects/piki/screens/informe-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/piki/screens/informe-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "intro-1",
+        "width": 804,
+        "height": 1748,
+        "srcset": [
+          {
+            "src": "/projects/piki/screens/intro-1-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/piki/screens/intro-1-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "intro-2",
+        "width": 804,
+        "height": 1748,
+        "srcset": [
+          {
+            "src": "/projects/piki/screens/intro-2-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/piki/screens/intro-2-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "intro-3",
+        "width": 804,
+        "height": 1748,
+        "srcset": [
+          {
+            "src": "/projects/piki/screens/intro-3-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/piki/screens/intro-3-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "intro-4",
+        "width": 804,
+        "height": 1748,
+        "srcset": [
+          {
+            "src": "/projects/piki/screens/intro-4-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/piki/screens/intro-4-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "login",
+        "width": 804,
+        "height": 1748,
+        "srcset": [
+          {
+            "src": "/projects/piki/screens/login-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/piki/screens/login-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "mapa-corporal",
+        "width": 804,
+        "height": 1748,
+        "srcset": [
+          {
+            "src": "/projects/piki/screens/mapa-corporal-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/piki/screens/mapa-corporal-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "mi-estado",
+        "width": 804,
+        "height": 2224,
+        "srcset": [
+          {
+            "src": "/projects/piki/screens/mi-estado-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/piki/screens/mi-estado-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "nutricion",
+        "width": 804,
+        "height": 3222,
+        "srcset": [
+          {
+            "src": "/projects/piki/screens/nutricion-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/piki/screens/nutricion-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "perfil",
+        "width": 804,
+        "height": 1748,
+        "srcset": [
+          {
+            "src": "/projects/piki/screens/perfil-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/piki/screens/perfil-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "planificacion",
+        "width": 804,
+        "height": 1892,
+        "srcset": [
+          {
+            "src": "/projects/piki/screens/planificacion-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/piki/screens/planificacion-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "receta",
+        "width": 804,
+        "height": 3096,
+        "srcset": [
+          {
+            "src": "/projects/piki/screens/receta-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/piki/screens/receta-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "relajacion-2",
+        "width": 804,
+        "height": 1748,
+        "srcset": [
+          {
+            "src": "/projects/piki/screens/relajacion-2-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/piki/screens/relajacion-2-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "relajacion",
+        "width": 804,
+        "height": 2634,
+        "srcset": [
+          {
+            "src": "/projects/piki/screens/relajacion-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/piki/screens/relajacion-804.webp",
+            "width": 804
+          }
+        ]
+      }
+    ]
+  },
+  "pikisports": {
+    "images": [
+      {
+        "name": "01-entrenamiento",
+        "width": 2400,
+        "height": 1500,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/01-entrenamiento-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/pikisports/01-entrenamiento-1800.webp",
+            "width": 1800
+          }
+        ]
+      },
+      {
+        "name": "02-logro",
+        "width": 1600,
+        "height": 2000,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/02-logro-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/pikisports/02-logro-1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      {
+        "name": "03-progreso",
+        "width": 1600,
+        "height": 2000,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/03-progreso-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/pikisports/03-progreso-1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      {
+        "name": "04-wireframes",
+        "width": 2400,
+        "height": 1500,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/04-wireframes-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/pikisports/04-wireframes-1800.webp",
+            "width": 1800
+          }
+        ]
+      },
+      {
+        "name": "05-receta",
+        "width": 1600,
+        "height": 2000,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/05-receta-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/pikisports/05-receta-1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      {
+        "name": "06-comunidad",
+        "width": 1600,
+        "height": 2000,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/06-comunidad-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/pikisports/06-comunidad-1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      {
+        "name": "07-secciones",
+        "width": 2400,
+        "height": 1500,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/07-secciones-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/pikisports/07-secciones-1800.webp",
+            "width": 1800
+          }
+        ]
+      },
+      {
+        "name": "08-reloj",
+        "width": 2304,
+        "height": 1536,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/08-reloj-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/pikisports/08-reloj-1800.webp",
+            "width": 1800
+          }
+        ]
+      },
+      {
+        "name": "09-reloj-casa",
+        "width": 1536,
+        "height": 2304,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/09-reloj-casa-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/pikisports/09-reloj-casa-1536.webp",
+            "width": 1536
+          }
+        ]
+      },
+      {
+        "name": "10-reloj-gimnasio",
+        "width": 1536,
+        "height": 2304,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/10-reloj-gimnasio-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/pikisports/10-reloj-gimnasio-1536.webp",
+            "width": 1536
+          }
+        ]
+      },
+      {
+        "name": "cover",
+        "width": 1800,
+        "height": 1500,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/cover-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/pikisports/cover-1800.webp",
+            "width": 1800
+          }
+        ]
+      },
+      {
+        "name": "hero",
+        "width": 2400,
+        "height": 1350,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/hero-900.webp",
+            "width": 900
+          },
+          {
+            "src": "/projects/pikisports/hero-1800.webp",
+            "width": 1800
+          }
+        ]
+      }
+    ],
+    "screens": [
+      {
+        "name": "bienestar",
+        "width": 804,
+        "height": 3586,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/screens/bienestar-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/pikisports/screens/bienestar-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "completado",
+        "width": 804,
+        "height": 1748,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/screens/completado-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/pikisports/screens/completado-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "comunidad",
+        "width": 804,
+        "height": 2992,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/screens/comunidad-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/pikisports/screens/comunidad-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "desafio",
+        "width": 804,
+        "height": 1748,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/screens/desafio-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/pikisports/screens/desafio-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "desafios",
+        "width": 804,
+        "height": 2722,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/screens/desafios-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/pikisports/screens/desafios-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "ejercicio",
+        "width": 804,
+        "height": 1748,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/screens/ejercicio-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/pikisports/screens/ejercicio-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "ejercicios",
+        "width": 804,
+        "height": 1784,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/screens/ejercicios-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/pikisports/screens/ejercicios-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "generar",
+        "width": 804,
+        "height": 1748,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/screens/generar-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/pikisports/screens/generar-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "home",
+        "width": 804,
+        "height": 2338,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/screens/home-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/pikisports/screens/home-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "onboarding",
+        "width": 804,
+        "height": 1748,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/screens/onboarding-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/pikisports/screens/onboarding-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "perfil",
+        "width": 804,
+        "height": 2136,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/screens/perfil-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/pikisports/screens/perfil-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "progreso",
+        "width": 804,
+        "height": 1748,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/screens/progreso-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/pikisports/screens/progreso-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "receta",
+        "width": 804,
+        "height": 2798,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/screens/receta-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/pikisports/screens/receta-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "rutina",
+        "width": 804,
+        "height": 1748,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/screens/rutina-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/pikisports/screens/rutina-804.webp",
+            "width": 804
+          }
+        ]
+      },
+      {
+        "name": "splash",
+        "width": 804,
+        "height": 1748,
+        "srcset": [
+          {
+            "src": "/projects/pikisports/screens/splash-500.webp",
+            "width": 500
+          },
+          {
+            "src": "/projects/pikisports/screens/splash-804.webp",
+            "width": 804
+          }
+        ]
+      }
+    ]
+  }
+}

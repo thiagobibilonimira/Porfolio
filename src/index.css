@@ -1,0 +1,205 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #f8f8f6;
+  --color-white: #ffffff;
+  --color-ink: #171717;
+  --color-muted: #777777;
+  --color-accent: #522ea6;
+  --color-line: #e8e8e5;
+  --color-tone: #efefeb;
+
+  --font-display: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-nudge: nudge 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  @keyframes nudge {
+    0%, 55% { transform: translateY(0); opacity: 1; }
+    75% { transform: translateY(120%); opacity: 0; }
+    76% { transform: translateY(-120%); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-white);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  /* Contenedor con márgenes generosos y grilla de 12 columnas */
+  .shell {
+    width: 100%;
+    max-width: 1680px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+  }
+
+  /* Etiqueta editorial pequeña: (01) Trabajos */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  /* Grano fotográfico sutil sobre superficies de color */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.16;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* Dispositivo: marco de iPhone en CSS para el collage 3D del inicio */
+  .device {
+    --pw: 240px;
+    position: relative;
+    width: var(--pw);
+    aspect-ratio: 402 / 874;
+    box-sizing: content-box;
+    padding: calc(var(--pw) * 0.024);
+    border-radius: calc(var(--pw) * 0.17);
+    background: linear-gradient(155deg, #6b6b70 0%, #2a2a2e 9%, #111113 30%, #0a0a0b 60%, #1f1f22 88%, #5d5d62 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+      0 1px 2px rgba(0, 0, 0, 0.2),
+      0 calc(var(--pw) * 0.06) calc(var(--pw) * 0.12) calc(var(--pw) * -0.03) rgba(20, 20, 20, 0.35),
+      0 calc(var(--pw) * 0.2) calc(var(--pw) * 0.3) calc(var(--pw) * -0.1) rgba(20, 20, 20, 0.35);
+  }
+  .device-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: calc(var(--pw) * 0.145);
+    background: #000;
+  }
+  .device-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .device-screen::before {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: calc(var(--pw) * 0.03);
+    width: calc(var(--pw) * 0.29);
+    height: calc(var(--pw) * 0.082);
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: #050505;
+  }
+  .device-screen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(118deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 24%, transparent 40%);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Texto secundario del hero: negro dentro de la lente (queda blanco al invertirse) */
+  .lens-text {
+    color: transparent;
+    background-image: radial-gradient(
+      circle var(--lr, 0px) at var(--tx, -999px) var(--ty, -999px),
+      #000 calc(100% - 0.5px),
+      var(--color-muted) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .lens-hide {
+    mask-image: radial-gradient(
+      circle var(--lr, 0px) at var(--tx, -999px) var(--ty, -999px),
+      transparent calc(100% - 0.5px),
+      #000 100%
+    );
+  }
+  .lens-show {
+    clip-path: circle(var(--lr, 0px) at var(--tx, -999px) var(--ty, -999px));
+  }
+
+  /* Subrayado que se dibuja al pasar el cursor */
+  .link-line {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.5s var(--ease-out-soft);
+  }
+  .link-line:hover,
+  .link-line:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

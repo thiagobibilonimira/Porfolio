@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Mockup scene</title>
+<style>
+  @font-face {
+    font-family: 'Manrope';
+    src: url('../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
+    font-weight: 200 800;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: transparent; }
+  body { font-family: 'Manrope', sans-serif; }
+
+  .stage {
+    position: relative;
+    overflow: hidden;
+    width: var(--W);
+    height: var(--H);
+    background: var(--bg);
+    isolation: isolate;
+  }
+
+  /* Luz ambiental: manchas suaves de color, siempre lejos de los bordes */
+  .glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(var(--blur, 160px));
+    opacity: var(--o, .55);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Grano fotográfico sutil para evitar el aspecto "digital plano" */
+  .grain {
+    position: absolute; inset: 0; z-index: 50; pointer-events: none;
+    opacity: var(--grain, .16);
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* Viñeta para dar profundidad */
+  .vignette {
+    position: absolute; inset: 0; z-index: 40; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 45%, transparent 55%, var(--vignette, rgba(0,0,0,.28)) 100%);
+  }
+
+  /* Tipografía gigante de fondo */
+  .word {
+    position: absolute; z-index: 1;
+    font-weight: 800;
+    letter-spacing: -.065em;
+    line-height: .8;
+    white-space: nowrap;
+    color: var(--word, rgba(255,255,255,.06));
+  }
+
+  /* ---------------- Teléfono ---------------- */
+  .phone {
+    position: absolute;
+    z-index: 10;
+    border-radius: calc(var(--pw) * .165);
+    padding: calc(var(--pw) * .022);
+    background:
+      linear-gradient(155deg, #6b6b70 0%, #2a2a2e 9%, #111113 30%, #0a0a0b 60%, #1f1f22 88%, #5d5d62 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,.14),
+      inset 0 0 0 calc(var(--pw) * .006) #1a1a1c,
+      0 1px 2px rgba(0,0,0,.25),
+      0 calc(var(--pw) * .05) calc(var(--pw) * .09) calc(var(--pw) * -.02) rgba(0,0,0,var(--sh, .38)),
+      0 calc(var(--pw) * .16) calc(var(--pw) * .28) calc(var(--pw) * -.08) rgba(0,0,0,var(--sh, .38));
+    transform-style: preserve-3d;
+  }
+  .phone .btn {
+    position: absolute; width: calc(var(--pw) * .012); border-radius: 3px;
+    background: linear-gradient(90deg, #3a3a3e, #6a6a70 50%, #2a2a2d);
+  }
+  .phone .screen {
+    position: relative;
+    width: 100%; height: 100%;
+    border-radius: calc(var(--pw) * .14);
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 0 0 calc(var(--pw) * .006) #000;
+  }
+  .phone .screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .phone .island {
+    position: absolute; left: 50%; top: calc(var(--pw) * .028); transform: translateX(-50%);
+    width: calc(var(--pw) * .29); height: calc(var(--pw) * .082);
+    border-radius: 999px; background: #050505;
+  }
+  .phone .glare {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(118deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.05) 22%, rgba(255,255,255,0) 38%);
+  }
+
+  /* ---------------- Reloj inteligente ---------------- */
+  .watch { position: absolute; z-index: 10; }
+  .watch .band {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    width: 74%; border-radius: calc(var(--ww) * .1);
+    background: linear-gradient(90deg, #1c1e1c 0%, #3c3f3c 18%, #2a2c2a 50%, #3c3f3c 82%, #1c1e1c 100%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.05);
+  }
+  .watch .band.top { bottom: 82%; height: calc(var(--ww) * .85); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .watch .band.bottom { top: 82%; height: calc(var(--ww) * .85); border-top-left-radius: 0; border-top-right-radius: 0; }
+  .watch .case {
+    position: absolute; inset: 0; z-index: 2;
+    border-radius: calc(var(--ww) * .27);
+    padding: calc(var(--ww) * .055);
+    background: linear-gradient(150deg, #6d6e72 0%, #2b2c2f 12%, #121214 38%, #0b0b0c 62%, #2a2b2e 90%, #5a5b60 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,.16),
+      0 calc(var(--ww) * .06) calc(var(--ww) * .12) calc(var(--ww) * -.02) rgba(0,0,0,var(--sh, .45)),
+      0 calc(var(--ww) * .2) calc(var(--ww) * .35) calc(var(--ww) * -.1) rgba(0,0,0,var(--sh, .45));
+  }
+  .watch .crown {
+    position: absolute; z-index: 1; right: calc(var(--ww) * -.045); top: 26%;
+    width: calc(var(--ww) * .07); height: calc(var(--ww) * .2); border-radius: calc(var(--ww) * .03);
+    background: linear-gradient(90deg, #2a2b2e, #77787d 55%, #333438);
+  }
+  .watch .side {
+    position: absolute; z-index: 1; right: calc(var(--ww) * -.025); top: 56%;
+    width: calc(var(--ww) * .04); height: calc(var(--ww) * .2); border-radius: calc(var(--ww) * .02);
+    background: linear-gradient(90deg, #2a2b2e, #5d5e62 55%, #2a2b2e);
+  }
+  .watch .wscreen {
+    position: relative; width: 100%; height: 100%; overflow: hidden; background: #000;
+    border-radius: calc(var(--ww) * .21);
+  }
+  .watch .wscreen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .watch .wscreen::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(125deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.03) 25%, rgba(255,255,255,0) 40%);
+  }
+
+  /* ---------------- Pantalla plana ---------------- */
+  .flat {
+    position: absolute; overflow: hidden; z-index: 5;
+    border-radius: calc(var(--fw) * .085);
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,.06),
+      0 calc(var(--fw) * .04) calc(var(--fw) * .1) calc(var(--fw) * -.02) rgba(0,0,0,var(--sh, .28));
+  }
+  .flat img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+  /* ---------------- Tarjeta flotante (recorte real de una pantalla) ---------------- */
+  .card {
+    position: absolute; z-index: 20;
+    border-radius: var(--cr, 22px);
+    background-repeat: no-repeat;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,.18),
+      0 2px 6px rgba(0,0,0,.15),
+      0 30px 60px -12px rgba(0,0,0,.42);
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/*
+ * La escena se construye desde window.SCENE (inyectado por scripts/render-mockups.mjs).
+ * Unidades en px del lienzo final.
+ */
+const S = window.SCENE
+const RATIO = 874 / 402
+const root = document.getElementById('root')
+const stage = el('div', 'stage', root)
+stage.style.setProperty('--W', S.W + 'px')
+stage.style.setProperty('--H', S.H + 'px')
+stage.style.setProperty('--bg', S.bg)
+if (S.grain != null) stage.style.setProperty('--grain', S.grain)
+if (S.vignette) stage.style.setProperty('--vignette', S.vignette)
+
+function el(tag, cls, parent) { const e = document.createElement(tag); if (cls) e.className = cls; (parent || stage).appendChild(e); return e }
+const src = (name) => `../../assets/screens/${S.slug}/${name}.png`
+
+function glow({ x, y, size, color, o, blur }) {
+  const g = el('div', 'glow')
+  Object.assign(g.style, { left: x - size / 2 + 'px', top: y - size / 2 + 'px', width: size + 'px', height: size + 'px', background: color })
+  if (o != null) g.style.setProperty('--o', o)
+  if (blur != null) g.style.setProperty('--blur', blur + 'px')
+}
+
+function word({ text, x, y, size, color, rotate = 0, anchor = 'left' }) {
+  const w = el('div', 'word')
+  w.textContent = text
+  Object.assign(w.style, { left: x + 'px', top: y + 'px', fontSize: size + 'px', transform: `${anchor === 'center' ? 'translateX(-50%) ' : ''}rotate(${rotate}deg)` })
+  if (color) w.style.color = color
+}
+
+/** Teléfono centrado en (x, y) con ancho w. */
+function phone({ name, x, y, w, transform = '', z = 10, sh, parent }) {
+  const b = w * 0.022
+  const h = (w - 2 * b) * RATIO + 2 * b
+  const p = el('div', 'phone', parent)
+  p.style.setProperty('--pw', w + 'px')
+  if (sh != null) p.style.setProperty('--sh', sh)
+  Object.assign(p.style, { width: w + 'px', height: h + 'px', left: x - w / 2 + 'px', top: y - h / 2 + 'px', zIndex: z, transform })
+  // botones laterales
+  ;[[0.2, 0.06, 'l'], [0.29, 0.1, 'l'], [0.42, 0.1, 'l'], [0.33, 0.16, 'r']].forEach(([t, hh, side]) => {
+    const bt = el('div', 'btn', p)
+    Object.assign(bt.style, { top: h * t + 'px', height: h * hh + 'px', [side === 'l' ? 'left' : 'right']: -w * 0.009 + 'px' })
+  })
+  const s = el('div', 'screen', p)
+  const img = el('img', '', s); img.src = src(name)
+  el('div', 'island', s)
+  el('div', 'glare', s)
+  return { el: p, w, h }
+}
+
+/** Reloj inteligente centrado en (x, y) con ancho de caja w (pantalla 208×248). */
+function watch({ name, x, y, w, transform = '', z = 10, sh, parent }) {
+  const pad = w * 0.055
+  const h = (w - 2 * pad) * (248 / 208) + 2 * pad
+  const wr = el('div', 'watch', parent)
+  wr.style.setProperty('--ww', w + 'px')
+  if (sh != null) wr.style.setProperty('--sh', sh)
+  Object.assign(wr.style, { width: w + 'px', height: h + 'px', left: x - w / 2 + 'px', top: y - h / 2 + 'px', zIndex: z, transform })
+  el('div', 'band top', wr)
+  el('div', 'band bottom', wr)
+  el('div', 'crown', wr)
+  el('div', 'side', wr)
+  const c = el('div', 'case', wr)
+  const s = el('div', 'wscreen', c)
+  const img = el('img', '', s)
+  img.src = `../../assets/watch/${S.slug}/${name}.png`
+  return wr
+}
+
+/** Pantalla plana (sin marco) con esquina superior izquierda en (x, y). */
+function flat({ name, x, y, w, transform = '', z = 5, parent, sh }) {
+  const h = w * RATIO
+  const f = el('div', 'flat', parent)
+  f.style.setProperty('--fw', w + 'px')
+  if (sh != null) f.style.setProperty('--sh', sh)
+  Object.assign(f.style, { width: w + 'px', height: h + 'px', left: x + 'px', top: y + 'px', zIndex: z, transform })
+  const img = el('img', '', f); img.src = src(name)
+  return f
+}
+
+/**
+ * Tarjeta flotante: recorte de la pantalla `name` en coordenadas relativas (0–1) del alto de iPhone.
+ * Se dibuja con ancho w, centrada en (x, y).
+ */
+function card({ name, crop: [cx, cy, cw, ch], x, y, w, rotate = 0, radius, rf, z = 20 }) {
+  const fullW = w / cw
+  const fullH = fullW * RATIO
+  const h = fullH * ch
+  const c = el('div', 'card')
+  Object.assign(c.style, {
+    width: w + 'px', height: h + 'px', left: x - w / 2 + 'px', top: y - h / 2 + 'px', zIndex: z,
+    backgroundImage: `url("${src(name)}")`,
+    backgroundSize: `${fullW}px auto`,
+    backgroundPosition: `${-cx * fullW}px ${-cy * fullH}px`,
+    transform: `rotate(${rotate}deg)`,
+  })
+  // rf: radio del componente original relativo a su ancho ('pill' = cápsula), para que
+  // la máscara siga exactamente el borde redondeado del diseño
+  if (rf === 'pill') radius = h / 2
+  else if (rf != null) radius = rf * w
+  if (radius) c.style.setProperty('--cr', radius + 'px')
+}
+
+/**
+ * Homografía que lleva 4 puntos origen a 4 puntos destino, en formato matrix3d
+ * (orden por columnas, con transform-origin en 0 0).
+ */
+function homography(src, dst) {
+  const A = [], b = []
+  for (let i = 0; i < 4; i++) {
+    const [x, y] = src[i], [u, v] = dst[i]
+    A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u)
+    A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v)
+  }
+  // eliminación gaussiana
+  for (let c = 0; c < 8; c++) {
+    let p = c
+    for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r
+    ;[A[c], A[p]] = [A[p], A[c]]; [b[c], b[p]] = [b[p], b[c]]
+    for (let r = 0; r < 8; r++) {
+      if (r === c) continue
+      const f = A[r][c] / A[c][c]
+      for (let k = c; k < 8; k++) A[r][k] -= f * A[c][k]
+      b[r] -= f * b[c]
+    }
+  }
+  const h = b.map((v, i) => v / A[i][i])
+  // h = [h0..h7], h8 = 1
+  return [h[0], h[3], 0, h[6], h[1], h[4], 0, h[7], 0, 0, 1, 0, h[2], h[5], 0, 1]
+}
+
+// ---------------------------------------------------------------- escenas
+
+const scenes = {
+  /** Grilla isométrica de pantallas que desborda el cuadro. */
+  iso() {
+    const { W, H, screens } = S
+    const plane = el('div')
+    const cols = S.cols ?? 6
+    const fw = S.fw ?? W * 0.15
+    const gap = fw * 0.16
+    Object.assign(plane.style, {
+      position: 'absolute', left: '50%', top: '50%', width: '0', height: '0', zIndex: 5,
+      transform: `rotateX(54deg) rotateZ(-36deg)`, transformStyle: 'preserve-3d',
+    })
+    const fh = fw * RATIO
+    const totalW = cols * fw + (cols - 1) * gap
+    let i = 0
+    for (let c = 0; c < cols; c++) {
+      const offset = (c % 2 ? -0.42 : 0.08) * fh
+      for (let r = -1; r < 3; r++) {
+        const name = screens[i++ % screens.length]
+        flat({ name, x: -totalW / 2 + c * (fw + gap), y: -fh * 1.5 + r * (fh + gap) + offset, w: fw, parent: plane, sh: 0.32 })
+      }
+    }
+  },
+
+  /** Tres teléfonos en perspectiva escalonada. */
+  trio() {
+    const { W, H, screens: [a, b, c] } = S
+    const pw = S.pw ?? H * 0.33
+    const wrap = el('div')
+    Object.assign(wrap.style, { position: 'absolute', inset: 0, perspective: W * 1.6 + 'px', zIndex: 10 })
+    phone({ name: a, x: W * 0.5 - pw * 1.05, y: H * 0.54, w: pw * 0.94, transform: 'rotateY(24deg) rotateZ(-1deg)', z: 9, parent: wrap })
+    phone({ name: c, x: W * 0.5 + pw * 1.05, y: H * 0.54, w: pw * 0.94, transform: 'rotateY(-24deg) rotateZ(1deg)', z: 9, parent: wrap })
+    phone({ name: b, x: W * 0.5, y: H * 0.5, w: pw, z: 12, sh: 0.5, parent: wrap })
+  },
+
+  /** Póster: palabra gigante detrás, teléfono protagonista y tarjetas reales flotando. */
+  poster() {
+    const { W, H } = S
+    const pw = S.pw ?? H * 0.36
+    const wrap = el('div')
+    Object.assign(wrap.style, { position: 'absolute', inset: 0, perspective: W * 2 + 'px', zIndex: 10 })
+    phone({ name: S.main, x: S.px ?? W * 0.5, y: H * 0.52, w: pw, transform: S.ptransform ?? 'rotateY(-14deg) rotateX(4deg) rotateZ(4deg)', z: 12, sh: 0.5, parent: wrap })
+    if (S.second) phone({ name: S.second, x: (S.px ?? W * 0.5) - pw * 0.95, y: H * 0.58, w: pw * 0.86, transform: 'rotateY(-14deg) rotateX(4deg) rotateZ(4deg)', z: 11, parent: wrap })
+    ;(S.cards || []).forEach((c) => card({ ...c, x: c.x * W, y: c.y * H, w: c.w * W }))
+  },
+
+  /** Un teléfono protagonista, levemente girado, con una tarjeta flotante. */
+  single() {
+    const { W, H } = S
+    const pw = S.pw ?? W * 0.42
+    const wrap = el('div')
+    Object.assign(wrap.style, { position: 'absolute', inset: 0, perspective: W * 2.2 + 'px', zIndex: 10 })
+    phone({ name: S.main, x: W * (S.pxr ?? 0.5), y: H * 0.5, w: pw, transform: S.ptransform ?? 'rotateY(-10deg) rotateZ(3deg)', sh: 0.5, parent: wrap })
+    ;(S.cards || []).forEach((c) => card({ ...c, x: c.x * W, y: c.y * H, w: c.w * W }))
+  },
+
+  /** Flujo: fila de pantallas con perspectiva y alturas alternadas. */
+  flow() {
+    const { W, H, screens } = S
+    const n = screens.length
+    const fw = S.fw ?? (W * 0.84) / (n + (n - 1) * 0.12)
+    const gap = fw * 0.12
+    const total = n * fw + (n - 1) * gap
+    const wrap = el('div')
+    Object.assign(wrap.style, { position: 'absolute', inset: 0, perspective: W * 1.4 + 'px', zIndex: 10 })
+    const plane = el('div', '', wrap)
+    Object.assign(plane.style, { position: 'absolute', inset: 0, transform: S.planeTransform ?? 'rotateX(10deg) rotateY(-12deg)', transformStyle: 'preserve-3d' })
+    const fh = fw * RATIO
+    screens.forEach((name, i) => {
+      const lift = (i % 2 ? 0.06 : -0.06) * fh
+      flat({ name, x: (W - total) / 2 + i * (fw + gap), y: (H - fh) / 2 + lift, w: fw, parent: plane })
+    })
+  },
+
+  /** Tres relojes en perspectiva escalonada (versión para relojes inteligentes). */
+  watchTrio() {
+    const { W, H, screens: [a, b, c] } = S
+    const ww = S.ww ?? H * 0.3
+    const wrap = el('div')
+    Object.assign(wrap.style, { position: 'absolute', inset: 0, perspective: W * 1.6 + 'px', zIndex: 10 })
+    watch({ name: a, x: W * 0.5 - ww * 1.35, y: H * 0.52, w: ww * 0.9, transform: 'rotateY(26deg) rotateZ(-2deg)', z: 9, parent: wrap })
+    watch({ name: c, x: W * 0.5 + ww * 1.35, y: H * 0.52, w: ww * 0.9, transform: 'rotateY(-26deg) rotateZ(2deg)', z: 9, parent: wrap })
+    watch({ name: b, x: W * 0.5, y: H * 0.5, w: ww, z: 12, sh: 0.55, parent: wrap })
+  },
+
+  /** Teléfono y reloj juntos: la misma experiencia en los dos dispositivos. */
+  duo() {
+    const { W, H } = S
+    const pw = S.pw ?? H * 0.34
+    const wrap = el('div')
+    Object.assign(wrap.style, { position: 'absolute', inset: 0, perspective: W * 1.8 + 'px', zIndex: 10 })
+    phone({ name: S.main, x: W * 0.36, y: H * 0.5, w: pw, transform: 'rotateY(14deg) rotateZ(-3deg)', z: 10, sh: 0.5, parent: wrap })
+    watch({ name: S.watchScreen, x: W * 0.72, y: H * 0.6, w: S.ww ?? pw * 0.82, transform: 'rotateY(-16deg) rotateZ(4deg)', z: 12, sh: 0.55, parent: wrap })
+  },
+
+  /**
+   * Foto real de un reloj en la muñeca: la pantalla verde de la foto se reemplaza
+   * por la pantalla de la app, deformada en perspectiva para calzar en sus esquinas.
+   */
+  wrist() {
+    const { W, H } = S
+    // la foto (sin difuminar) se dibuja como fondo a sangre vía S.photo
+    const sw = 208 * 4, sh = 248 * 4
+    // esquinas de la pantalla, agrandadas un poco desde el centro para tapar el borde verde
+    const q = S.quad.map(([x, y]) => [x * W, y * H])
+    const cx = q.reduce((a, p) => a + p[0], 0) / 4
+    const cy = q.reduce((a, p) => a + p[1], 0) / 4
+    const k = S.grow ?? 1.015
+    const dst = q.map(([x, y]) => [cx + (x - cx) * k, cy + (y - cy) * k])
+    const m = homography([[0, 0], [sw, 0], [sw, sh], [0, sh]], dst)
+    const scr = el('div')
+    Object.assign(scr.style, {
+      position: 'absolute', left: 0, top: 0, width: sw + 'px', height: sh + 'px', zIndex: 5,
+      transformOrigin: '0 0', transform: `matrix3d(${m.join(',')})`,
+      borderRadius: sw * 0.2 + 'px', overflow: 'hidden', background: '#000',
+    })
+    const img = el('img', '', scr)
+    img.src = `../../assets/watch/${S.slug}/${S.watchScreen}.png`
+    Object.assign(img.style, { display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' })
+    // reflejo suave del cristal
+    const glare = el('div', '', scr)
+    Object.assign(glare.style, { position: 'absolute', inset: 0, background: 'linear-gradient(125deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,.03) 30%, rgba(255,255,255,0) 45%)' })
+  },
+
+  /**
+   * Piezas impresas sobre una foto real (exhibición en una pared): cada zona en croma
+   * verde se reemplaza por la pieza correspondiente, deformada para calzar en sus esquinas.
+   */
+  wall() {
+    const { W, H } = S
+    S.prints.forEach((name, i) => {
+      const q = S.quads[i].map(([x, y]) => [x * W, y * H])
+      const cx = q.reduce((a, p) => a + p[0], 0) / 4
+      const cy = q.reduce((a, p) => a + p[1], 0) / 4
+      const k = S.grow ?? 1.01
+      const dst = q.map(([x, y]) => [cx + (x - cx) * k, cy + (y - cy) * k])
+      const sw = 1000, sh = 1000
+      const m = homography([[0, 0], [sw, 0], [sw, sh], [0, sh]], dst)
+      const piece = el('div')
+      Object.assign(piece.style, {
+        position: 'absolute', left: 0, top: 0, width: sw + 'px', height: sh + 'px', zIndex: 5,
+        transformOrigin: '0 0', transform: `matrix3d(${m.join(',')})`, overflow: 'hidden',
+      })
+      const img = el('img', '', piece)
+      img.src = `../../assets/prints/${S.slug}/${name}.png`
+      // 'fill': la pieza ocupa toda la zona; la homografía le da la proporción del cartel
+      Object.assign(img.style, { display: 'block', width: '100%', height: '100%', objectFit: 'fill' })
+      // luz de la sala: un poco más clara arriba y en sombra abajo
+      const light = el('div', '', piece)
+      Object.assign(light.style, { position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(255,236,210,.10), rgba(0,0,0,.18))' })
+    })
+  },
+
+  /** Una pieza gráfica sola, centrada, con sombra suave sobre el fondo. */
+  print() {
+    const { W, H } = S
+    const img = el('img')
+    img.src = `../../assets/prints/${S.slug}/${S.print}.png`
+    const maxW = W * (S.fitW ?? 0.8), maxH = H * (S.fitH ?? 0.84)
+    Object.assign(img.style, {
+      position: 'absolute', zIndex: 10, left: '50%', top: '50%', transform: 'translate(-50%, -50%)',
+      maxWidth: maxW + 'px', maxHeight: maxH + 'px', width: 'auto', height: 'auto',
+      boxShadow: '0 2px 4px rgba(0,0,0,.15), 0 40px 80px -20px rgba(0,0,0,.45)',
+    })
+  },
+
+  /** Antes / después: wireframe detrás y alta fidelidad adelante, en pares. */
+  compare() {
+    const { W, H, pairs } = S
+    const pw = S.pw ?? H * 0.3
+    const wrap = el('div')
+    Object.assign(wrap.style, { position: 'absolute', inset: 0, perspective: W * 1.8 + 'px', zIndex: 10 })
+    const n = pairs.length
+    pairs.forEach(([wf, hf], i) => {
+      const cx = W * ((i + 0.5) / n)
+      phone({ name: wf, x: cx - pw * 0.28, y: H * 0.46, w: pw * 0.92, transform: 'rotateY(18deg)', z: 9, parent: wrap, sh: 0.3 })
+      phone({ name: hf, x: cx + pw * 0.22, y: H * 0.55, w: pw, transform: 'rotateY(18deg)', z: 11, parent: wrap })
+    })
+  },
+}
+
+// Fotografía de contexto a sangre (generada con IA), con un velo del color del proyecto
+if (S.photo) {
+  const ph = el('img')
+  ph.src = `../../assets/photos/${S.photo}`
+  Object.assign(ph.style, { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: S.photoPos ?? '50% 50%', zIndex: 0 })
+  if (S.shade) {
+    const sh = el('div')
+    Object.assign(sh.style, { position: 'absolute', inset: 0, zIndex: 1, background: S.shade })
+  }
+}
+// Fondo de contexto: fotografía difuminada con un velo del color del proyecto
+if (S.bgPhoto) {
+  const bp = el('img')
+  bp.src = `../../assets/photos/${S.bgPhoto}`
+  const blur = S.blur ?? Math.round(S.W * 0.012)
+  Object.assign(bp.style, {
+    position: 'absolute', inset: `-${blur * 3}px`, width: `calc(100% + ${blur * 6}px)`, height: `calc(100% + ${blur * 6}px)`,
+    objectFit: 'cover', objectPosition: S.bgPos ?? '50% 50%', zIndex: 0, filter: `blur(${blur}px) saturate(1.1)`,
+  })
+  const tint = el('div')
+  Object.assign(tint.style, { position: 'absolute', inset: 0, zIndex: 0, background: S.tint ?? S.bg + '73' })
+}
+;(S.glows || []).forEach((g) => glow({ ...g, x: g.x * S.W, y: g.y * S.H, size: g.size * S.W }))
+;(S.words || []).forEach((w) => word({ ...w, x: w.x * S.W, y: w.y * S.H, size: w.size * S.W }))
+scenes[S.type]()
+el('div', 'vignette')
+el('div', 'grain')
+</script>
+</body>
+</html>
