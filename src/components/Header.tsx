@@ -51,7 +51,9 @@ export function Header() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  const to = (id: string) => (id === 'inicio' ? { pathname: '/' } : { pathname: '/', hash: `#${id}` })
+  // «Trabajos» lleva a la página con todos los trabajos; el resto, a su sección del inicio
+  const to = (id: string) =>
+    id === 'inicio' ? { pathname: '/' } : id === 'trabajos' ? { pathname: '/trabajos' } : { pathname: '/', hash: `#${id}` }
 
   return (
     <>
@@ -73,7 +75,8 @@ export function Header() {
 
         <ul className="hidden items-center gap-9 md:flex">
           {navigation.map((item) => {
-            const isActive = isHome && active === item.id
+            const isActive =
+              item.id === 'trabajos' ? pathname.startsWith('/trabajos') || (isHome && active === item.id) : isHome && active === item.id
             return (
               <li key={item.id}>
                 <Link

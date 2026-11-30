@@ -13,7 +13,13 @@ export function Footer() {
           {navigation.map((item) => (
             <li key={item.id}>
               <Link
-                to={item.id === 'inicio' ? '/' : { pathname: '/', hash: `#${item.id}` }}
+                to={
+                  item.id === 'inicio'
+                    ? '/'
+                    : item.id === 'trabajos'
+                      ? '/trabajos' // en el pie lleva a la página con todos los trabajos
+                      : { pathname: '/', hash: `#${item.id}` }
+                }
                 className="link-line transition-colors hover:text-ink"
               >
                 {item.label}

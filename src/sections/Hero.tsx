@@ -133,13 +133,13 @@ export function Hero() {
       <HalftoneField />
       {lens}
 
-      <div className="shell relative flex min-h-[78svh] flex-col pt-24 md:min-h-svh">
+      <div className="shell relative flex min-h-[92svh] flex-col pt-24 md:min-h-svh">
 
       <div className="relative z-10 flex flex-1 flex-col justify-end pt-8 pb-10 md:pb-[6svh]">
-        <div className="relative">
-          {/* Rol: arriba del nombre en mobile; a la derecha de "THIAGO" desde tablet */}
+        <div className="relative flex flex-col md:block">
+          {/* Rol: debajo del nombre (y en bold) en mobile; a la derecha de "THIAGO" desde tablet */}
           <motion.p
-            className="mb-6 flex items-center text-[0.8125rem] text-muted uppercase md:absolute md:top-0 md:left-[3.74em] md:mb-0 md:h-[0.86em] md:items-end md:pb-[0.1em] md:text-[min(12vw,15rem)]"
+            className="order-2 mt-5 flex items-center text-[0.8125rem] font-semibold text-muted uppercase md:absolute md:mt-0 md:font-normal md:top-0 md:left-[3.74em] md:mb-0 md:h-[0.86em] md:items-end md:pb-[0.1em] md:text-[min(12vw,15rem)]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, ease, delay: 0.6 }}
@@ -154,14 +154,14 @@ export function Hero() {
             </span>
           </motion.p>
 
-          <h1 className={`${NAME_CLASS} md:w-fit`} aria-label={site.name} {...handlers}>
+          <h1 className={`${NAME_CLASS} order-1 md:w-fit`} aria-label={site.name} {...handlers}>
             <Line i={0}>{first}</Line>
             <Line i={1}>{`${second} ${third}`}</Line>
           </h1>
 
           {/* Bajada debajo del apellido */}
           <motion.p
-            className="lens-text mt-4 max-w-[30rem] text-[1.0625rem] leading-relaxed md:mt-5 md:max-w-none lg:text-[clamp(1rem,1.35vw,1.375rem)] lg:whitespace-nowrap"
+            className="lens-text order-3 mt-3 max-w-[30rem] text-[1.0625rem] leading-relaxed font-semibold md:mt-5 md:font-normal md:max-w-none lg:text-[clamp(1rem,1.35vw,1.375rem)] lg:whitespace-nowrap"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease, delay: 0.85 }}

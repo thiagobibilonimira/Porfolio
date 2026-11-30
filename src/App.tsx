@@ -7,6 +7,7 @@ import { CursorBadge } from './components/CursorBadge'
 import { Home } from './pages/Home'
 import { ProjectPage } from './pages/ProjectPage'
 import { WorksPage } from './pages/WorksPage'
+import { LightboxProvider } from './components/Lightbox'
 import { NotFound } from './pages/NotFound'
 import { ease } from './lib/motion'
 import { projects } from './data/projects'
@@ -29,6 +30,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <LightboxProvider>
       <a
         href="#contenido"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-white focus:px-3 focus:py-2 focus:text-sm"
@@ -72,6 +74,7 @@ export default function App() {
           <Footer />
         </motion.div>
       </AnimatePresence>
+      </LightboxProvider>
     </MotionConfig>
   )
 }

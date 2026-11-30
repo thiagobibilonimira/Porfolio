@@ -8,13 +8,16 @@ import { usePageScroll } from '../components/ScrollManager'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { ease, lineUp } from '../lib/motion'
 import { NotFound } from './NotFound'
+import { useZoomable } from '../components/Lightbox'
 
 const DEV = import.meta.env.DEV
 
 /** Imagen responsiva con aparición por máscara. */
 function Shot({ img, alt, sizes, eager = false, className = '' }: { img: ProjectImage; alt: string; sizes: string; eager?: boolean; className?: string }) {
+  const zoom = useZoomable(img, alt)
   return (
     <motion.div
+      {...zoom}
       className={`overflow-hidden rounded-[14px] md:rounded-[18px] ${className}`}
       initial={{ clipPath: 'inset(10% 0% 0% 0% round 18px)', opacity: 0 }}
       whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 18px)', opacity: 1 }}
@@ -106,6 +109,54 @@ function MoreText({ paragraphs, bg, fg }: { paragraphs: string[]; bg: string; fg
   )
 }
 
+function ScreenItem({ s, i, alt }: { s: ProjectImage; i: number; alt: string }) {
+  const zoom = useZoomable(s, alt)
+  return (
+    <motion.figure
+      className="w-[58vw] shrink-0 snap-start sm:w-[34vw] md:w-[22vw] lg:w-[16.5vw]"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.9, ease, delay: Math.min(i, 6) * 0.05 }}
+    >
+      <div
+        {...zoom}
+        className="overflow-hidden rounded-[22px] bg-white shadow-[0_0_0_1px_rgba(0,0,0,.05),0_20px_40px_-24px_rgba(0,0,0,.35)]"
+        style={{ aspectRatio: '402 / 874', ...zoom.style }}
+      >
+        <img
+          src={s.srcset[0].src}
+          srcSet={srcSet(s)}
+          sizes="(min-width:1024px) 17vw, (min-width:768px) 22vw, 58vw"
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          className="h-full w-full object-cover object-top select-none"
+        />
+      </div>
+    </motion.figure>
+  )
+}
+
+/** Imagen principal de la cabecera (se puede ampliar en mobile). */
+function HeroImage({ img, alt }: { img: ProjectImage; alt: string }) {
+  const zoom = useZoomable(img, alt)
+  return (
+    <img
+      {...zoom}
+      src={img.srcset.at(-1)!.src}
+      srcSet={srcSet(img)}
+      sizes="100vw"
+      width={img.width}
+      height={img.height}
+      alt={alt}
+      fetchPriority="high"
+      className="h-auto w-full md:rounded-t-[20px]"
+    />
+  )
+}
+
 function ScreenStrip({ screens, title }: { screens: ProjectImage[]; title: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const drag = useRef<{ x: number; left: number } | null>(null)
@@ -135,27 +186,7 @@ function ScreenStrip({ screens, title }: { screens: ProjectImage[]; title: strin
       data-cursor-bg="#171717"
     >
       {screens.map((s, i) => (
-        <motion.figure
-          key={s.name}
-          className="w-[58vw] shrink-0 snap-start sm:w-[34vw] md:w-[22vw] lg:w-[16.5vw]"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9, ease, delay: Math.min(i, 6) * 0.05 }}
-        >
-          <div className="overflow-hidden rounded-[22px] bg-white shadow-[0_0_0_1px_rgba(0,0,0,.05),0_20px_40px_-24px_rgba(0,0,0,.35)]" style={{ aspectRatio: '402 / 874' }}>
-            <img
-              src={s.srcset[0].src}
-              srcSet={srcSet(s)}
-              sizes="(min-width:1024px) 17vw, (min-width:768px) 22vw, 58vw"
-              alt={`${title} — pantalla ${i + 1}`}
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-              className="h-full w-full object-cover object-top select-none"
-            />
-          </div>
-        </motion.figure>
+        <ScreenItem key={s.name} s={s} i={i} alt={`${title} — pantalla ${i + 1}`} />
       ))}
     </div>
   )
@@ -236,16 +267,7 @@ export function ProjectPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.3, ease, delay: 0.25 }}
           >
-            <img
-              src={hero.srcset.at(-1)!.src}
-              srcSet={srcSet(hero)}
-              sizes="100vw"
-              width={hero.width}
-              height={hero.height}
-              alt={`${project.title} — pantallas de la app`}
-              fetchPriority="high"
-              className="h-auto w-full md:rounded-t-[20px]"
-            />
+            <HeroImage img={hero} alt={`${project.title} — imagen principal`} />
           </motion.div>
         )}
       </header>
