@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { X } from 'lucide-react'
+import { Maximize2, X } from 'lucide-react'
 import type { ProjectImage } from '../data/projects'
 import { srcSet } from '../data/projects'
 import { ease } from '../lib/motion'
@@ -76,6 +76,20 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
         )}
       </AnimatePresence>
     </LightboxContext.Provider>
+  )
+}
+
+/** Ícono en la esquina inferior derecha que indica que la imagen se puede ampliar (solo en mobile). */
+export function ZoomHint() {
+  const { enabled } = useContext(LightboxContext)
+  if (!enabled) return null
+  return (
+    <span
+      aria-hidden
+      className="pointer-events-none absolute right-3 bottom-3 z-[3] flex h-8 w-8 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm"
+    >
+      <Maximize2 size={15} strokeWidth={2} />
+    </span>
   )
 }
 

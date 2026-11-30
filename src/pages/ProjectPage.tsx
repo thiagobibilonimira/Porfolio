@@ -8,7 +8,7 @@ import { usePageScroll } from '../components/ScrollManager'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { ease, lineUp } from '../lib/motion'
 import { NotFound } from './NotFound'
-import { useZoomable } from '../components/Lightbox'
+import { useZoomable, ZoomHint } from '../components/Lightbox'
 
 const DEV = import.meta.env.DEV
 
@@ -18,7 +18,7 @@ function Shot({ img, alt, sizes, eager = false, className = '' }: { img: Project
   return (
     <motion.div
       {...zoom}
-      className={`overflow-hidden rounded-[14px] md:rounded-[18px] ${className}`}
+      className={`relative overflow-hidden rounded-[14px] md:rounded-[18px] ${className}`}
       initial={{ clipPath: 'inset(10% 0% 0% 0% round 18px)', opacity: 0 }}
       whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 18px)', opacity: 1 }}
       viewport={{ once: true, margin: '0px 0px -10% 0px' }}
@@ -39,6 +39,7 @@ function Shot({ img, alt, sizes, eager = false, className = '' }: { img: Project
         viewport={{ once: true }}
         transition={{ duration: 1.6, ease }}
       />
+      <ZoomHint />
     </motion.div>
   )
 }
@@ -121,7 +122,7 @@ function ScreenItem({ s, i, alt }: { s: ProjectImage; i: number; alt: string }) 
     >
       <div
         {...zoom}
-        className="overflow-hidden rounded-[22px] bg-white shadow-[0_0_0_1px_rgba(0,0,0,.05),0_20px_40px_-24px_rgba(0,0,0,.35)]"
+        className="relative overflow-hidden rounded-[22px] bg-white shadow-[0_0_0_1px_rgba(0,0,0,.05),0_20px_40px_-24px_rgba(0,0,0,.35)]"
         style={{ aspectRatio: '402 / 874', ...zoom.style }}
       >
         <img
@@ -134,6 +135,7 @@ function ScreenItem({ s, i, alt }: { s: ProjectImage; i: number; alt: string }) 
           draggable={false}
           className="h-full w-full object-cover object-top select-none"
         />
+        <ZoomHint />
       </div>
     </motion.figure>
   )
@@ -143,17 +145,19 @@ function ScreenItem({ s, i, alt }: { s: ProjectImage; i: number; alt: string }) 
 function HeroImage({ img, alt }: { img: ProjectImage; alt: string }) {
   const zoom = useZoomable(img, alt)
   return (
-    <img
-      {...zoom}
-      src={img.srcset.at(-1)!.src}
-      srcSet={srcSet(img)}
-      sizes="100vw"
-      width={img.width}
-      height={img.height}
-      alt={alt}
-      fetchPriority="high"
-      className="h-auto w-full md:rounded-t-[20px]"
-    />
+    <div {...zoom} className="relative">
+      <img
+        src={img.srcset.at(-1)!.src}
+        srcSet={srcSet(img)}
+        sizes="100vw"
+        width={img.width}
+        height={img.height}
+        alt={alt}
+        fetchPriority="high"
+        className="block h-auto w-full md:rounded-t-[20px]"
+      />
+      <ZoomHint />
+    </div>
   )
 }
 
